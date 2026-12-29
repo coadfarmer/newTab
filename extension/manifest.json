@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "谷歌风格首页",
+  "short_name": "谷歌风格首页",
+  "description": "在新标签页固定常用网站，其余快捷方式按访问次数自动排序。同一域名只显示一次，可隐藏不想看到的网站。浏览记录仅在本机处理。",
+  "version": "1.1.2",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "minimum_chrome_version": "104",
+  "permissions": ["history", "favicon", "storage"],
+  "chrome_url_overrides": { "newtab": "index.html" }
+}

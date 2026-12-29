@@ -1,0 +1,128 @@
+:root {
+  --page: #fdf8fa;
+  --disc: #eae9ed;
+  --hover: #20212412;
+  --blue: #0b57d0;
+  --shadow: 0 2px 6px #20212424;
+  font: 13px Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1f1f1f;
+  background: var(--page);
+}
+* { box-sizing: border-box }
+[hidden], .symbols { display: none !important }
+body, h2, ul { margin: 0 }
+body { font: inherit }
+button, input { font: inherit; color: inherit }
+button, a { -webkit-tap-highlight-color: transparent }
+button { border: none; background: none; padding: 0; cursor: pointer }
+button:disabled { opacity: .48; cursor: default }
+a { color: inherit; text-decoration: none }
+button:not(:disabled):hover, .tile:hover, #suggestions li.active, .popup button:focus-visible { background-color: var(--hover) }
+:focus-visible { outline: 2px solid #51617a; outline-offset: -2px }
+svg { width: 20px; height: 20px; fill: currentColor; flex: none }
+.outline { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round }
+.round, .disc, .pin, .letter { display: grid; place-items: center; border-radius: 50% }
+.round { width: 40px; height: 40px; flex: none }
+main { display: flex; align-items: center; flex-direction: column; padding: clamp(16px, 100vh - 700px, 56px) 16px 70px }
+.brand { position: relative; width: min(422px, 100% - 80px); aspect-ratio: 422/188; margin-bottom: 18px }
+#logo { display: grid; place-items: center; background: white; border-radius: 28px; height: 100% }
+#art { width: 92.42%; display: block }
+#share { position: absolute; bottom: 0; left: calc(100% + 8px); background-color: var(--disc); width: 32px; height: 32px }
+#share:hover { background-color: #dddde2 }
+#share svg, #customize svg, #ai svg, .more svg { width: 16px; height: 16px }
+.classic #logo { background: none }
+.classic #art { width: min(272px, 100%) }
+.search-area { position: relative; width: min(746px, 100%); z-index: 2; background: white; border-radius: 28px; box-shadow: var(--shadow); border: 1px solid #dadce0 }
+.search-area:focus-within, .search-area:hover { box-shadow: 0 2px 8px #20212430 }
+#search { display: flex; align-items: center; height: 54px; padding: 0 9px 0 7px }
+#query { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; padding: 0 4px; font-size: 16px; background: transparent }
+#query::placeholder { color: #aaa }
+#ai, #customize, .action { display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap }
+#ai { margin-left: 10px; height: 36px; min-width: 84px; padding: 0 12px 0 10px; background: #f3f5f6; border-radius: 20px; font-weight: 600; font-size: 12px }
+#ai:hover { background: #e7e9ed }
+.search-area:has(#suggestions:not([hidden])) { border-radius: 28px 28px 0 0 }
+#suggestions { position: absolute; top: 100%; left: -1px; width: calc(100% + 2px); padding: 5px 0 12px; border-radius: 0 0 24px 24px; list-style: none; background: white; box-shadow: 0 5px 7px #20212424; border: 1px solid #dadce0; border-top-color: #eee; max-height: 43vh; overflow-y: auto }
+#suggestions li { cursor: pointer; padding: 9px 22px; display: flex; gap: 12px; font-size: 15px; align-items: center }
+#suggestions li::before { content: '↶'; color: #667085; font-size: 19px }
+#suggestions span { flex: 0 1 auto; max-width: 70% }
+#suggestions small { color: #596576; flex: 1 }
+#suggestions span, #suggestions small, .label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#shortcuts { margin-top: clamp(22px, 100vh - 756px, 114px); width: min(784px, 100%); display: flex; justify-content: center; flex-wrap: wrap }
+.tile { position: relative; width: 112px; height: 112px; border-radius: 5px; color: #080808; font-weight: 500 }
+.tile a, #add { display: flex; flex-direction: column; align-items: center; padding-top: 16px; border-radius: 5px; height: 112px }
+.disc { position: relative; width: 48px; height: 48px; background: var(--disc); color: #131f33 }
+.disc img, .letter { width: 24px; height: 24px }
+.letter { background: #946581; color: white; font-size: 12px }
+.label { margin-top: 16px; line-height: 17px; max-width: 90%; text-align: center }
+.pin { position: absolute; width: 16px; height: 16px; background: #d6e2ff; color: #184481; border: 1px solid var(--page); right: -1px; bottom: 0 }
+.pin svg { width: 11px; height: 11px; transform: rotate(35deg) }
+.more { width: 28px; height: 28px; opacity: 0; position: absolute; top: 4px; right: 4px }
+.tile:is(:hover, :focus-within) .more, .more[aria-expanded=true] { opacity: 1 }
+.popup { z-index: 4; border-radius: 5px; box-shadow: 0 2px 8px #0004, 0 1px 2px #0003; padding: 8px 0; background: #fefafd; font-size: 13px }
+.popup button { display: block; width: 100%; height: 34px; padding: 0 24px; text-align: left }
+#menu { position: fixed; min-width: 128px }
+#attach-menu { position: absolute; left: 8px; top: calc(100% + 6px) }
+#customize { position: fixed; bottom: 16px; right: 16px; width: 32px; height: 32px; background: #d6e2ff; color: #112137; border-radius: 50%; box-shadow: 0 1px 2px #20212444, 0 2px 6px #20212429 }
+#customize:hover { background: #c5d8ff }
+dialog { width: min(396px, 94vw); background: #fff; color: inherit; border: 0; padding: 24px; border-radius: 20px; box-shadow: 0 8px 32px #20212430; font-size: 14px }
+dialog::backdrop { background: #20212456 }
+h2 { font-size: 18px; font-weight: 500 }
+header, footer, .switch, .check, #image-url { display: flex; align-items: center; gap: 10px }
+header, .switch { justify-content: space-between }
+header .close { font-size: 23px; margin: -6px }
+dialog label { display: block; margin-top: 20px }
+dialog input:not([type=checkbox], [type=file]) { width: 100%; min-width: 0; border: 1px solid #888e99; background: #fff; height: 42px; padding: 0 12px; border-radius: 8px; margin-top: 6px }
+dialog input:focus-visible, dialog button:focus-visible { outline-color: var(--blue) }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue); margin: 0 }
+#error { color: #b3261e; margin-top: 10px }
+footer { justify-content: flex-end; margin-top: 22px }
+.primary, .secondary { border-radius: 20px; padding: 9px 19px; font-weight: 500; white-space: nowrap }
+.secondary { color: var(--blue); border: 1px solid #8793a3 }
+.primary { color: white; background: var(--blue) }
+button.primary:hover { background: #174ea6 }
+#settings { margin: 0 0 0 auto; height: 100%; max-height: 100%; border-radius: 18px 0 0 18px; background: #f8fafd }
+#settings::backdrop { background: #20212418 }
+.logos { display: flex; gap: 12px; margin-top: 24px }
+.logos button { flex: 1; padding: 14px 8px; border: 2px solid transparent; border-radius: 14px; background: white }
+.logos [aria-pressed=true] { border-color: var(--blue); color: var(--blue) }
+.logos img { display: block; width: 100%; height: 56px; object-fit: contain; margin: 0 auto 12px }
+.switch, .action { width: 100%; padding: 14px; background: white; border-radius: 12px; margin-top: 12px }
+.action { color: var(--blue) }
+.blacklist { margin-top: 24px }
+.blacklist h3 { font-size: 15px; font-weight: 500; margin: 0 }
+.blacklist header { min-height: 32px }
+.blacklist p { color: #5f6368; font-size: 13px; line-height: 20px; margin: 2px 0 12px }
+.blacklist button { color: var(--blue); padding: 8px 12px; border-radius: 18px; flex: none; font-size: 13px }
+#blocked, #empty-list { background: white; border-radius: 12px; padding: 0 14px }
+#empty-list { padding-block: 18px; text-align: center }
+#blocked li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0 }
+#blocked li + li { border-top: 1px solid #eceff3 }
+#blocked span { overflow-wrap: anywhere }
+#blocked button { background-color: #edf3ff }
+#blocked button:hover { background-color: #d6e2ff }
+#images { width: min(490px, 94vw) }
+.drop { text-align: center; padding: 28px 12px; background: #f5f8fe; border: 1px dashed #7e91ac; border-radius: 14px; cursor: pointer; margin-bottom: 16px }
+#file { display: block; margin: 14px auto 0; max-width: 100% }
+#image-url { margin-top: 22px }
+#image-url input { margin-top: 0 }
+#voice-help { color: var(--blue) }
+#toast { display: flex; align-items: center; position: fixed; z-index: 6; bottom: 20px; left: 22px; max-width: calc(100% - 44px); min-height: 48px; padding: 10px 20px; background: #303134; color: white; border-radius: 8px; box-shadow: var(--shadow); font-size: 14px }
+#toast button { color: #aecbfa; margin-left: 28px; flex: none }
+@media (max-width: 815px) {
+  .tile { width: max(86px, 14.28%) }
+  .label { font-size: 12px }
+  .more { right: 0; top: 0 }
+}
+@media (max-width: 520px) {
+  #ai { margin-left: 2px; min-width: 0; font-size: 12px; padding: 0 8px }
+  #ai svg { display: none }
+  #search .round { width: 32px }
+  #query { font-size: 14px }
+  #toast { bottom: 60px }
+}
+@media (max-width: 340px) {
+  main { padding-inline: 8px }
+  #search .round { width: 27px }
+  #ai { font-size: 11px }
+}
+@media (hover: none) { .more { opacity: 1 } }

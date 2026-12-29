@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新标签页</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="page.mjs"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M6 3h12v2h-2v6l3 3v2h-6v5l-1 2-1-2v-5H5v-2l3-3V5H6z"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L18 9.75 14.25 6 3 17.25zM20.7 7.04a1 1 0 0 0 0-1.4l-2.34-2.35a1 1 0 0 0-1.41 0L15.12 5.1l3.75 3.75z"/></symbol>
+  </svg>
+  <main>
+    <div class="brand" id="brand">
+      <a id="logo" href="https://doodles.google/doodle/christmas-2026-dec-25/" title="Google 节日涂鸦">
+        <img alt="Google" id="art" src="assets/holiday.gif">
+      </a>
+      <button class="round" id="share" aria-label="分享此涂鸦" title="分享此涂鸦">
+        <svg viewBox="0 0 24 24" class="outline"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="4" r="3"/><circle cx="18" cy="20" r="3"/><path d="m7.5 10.4 8-4.8m-8 8 8 4.8"/></svg>
+      </button>
+    </div>
+    <div class="search-area">
+      <form id="search" role="search" autocomplete="off">
+        <button class="round" id="attach" type="button" aria-label="添加图片" title="添加图片" aria-expanded="false"><svg><use href="#plus"/></svg></button>
+        <input id="query" type="text" placeholder="问问 Google" role="combobox" aria-label="问问 Google 或输入网址" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" spellcheck="false">
+        <button class="round" type="button" id="voice" title="按语音搜索" aria-label="按语音搜索">
+          <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5.1-3a5.1 5.1 0 0 1-10.2 0H5a7 7 0 0 0 6 6.93V22h2v-4.07A7 7 0 0 0 19 11Z"/></svg>
+        </button>
+        <button class="round" type="button" id="lens" title="按图搜索" aria-label="按图搜索">
+          <svg viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4M3 15v2a3 3 0 0 0 3 3h5" class="outline"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="3.2"/><circle cx="18.5" cy="18.5" r="2.2"/></svg>
+        </button>
+        <button type="button" id="ai" title="AI 模式"><svg viewBox="0 0 24 24"><path class="outline" d="M11 4a6 6 0 1 0 4 6m-1.8 4.2L21 22"/><path d="M18 0q1.2 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5"/></svg>AI 模式</button>
+      </form>
+      <ul id="suggestions" role="listbox" aria-label="浏览记录" hidden></ul>
+      <div id="attach-menu" class="popup" hidden>
+        <button id="upload">上传图片搜索</button><button id="by-url">粘贴图片网址</button>
+      </div>
+    </div>
+    <nav id="shortcuts" aria-label="快捷方式"></nav>
+  </main>
+  <template id="tile">
+    <div class="tile">
+      <a><span class="disc"><span class="letter"></span><span class="pin" hidden><svg><use href="#pin"/></svg></span></span><span class="label" dir="auto"></span></a>
+      <button class="more round" aria-haspopup="menu" aria-expanded="false"><svg><use href="#dots"/></svg></button>
+    </div>
+  </template>
+  <div id="menu" role="menu" class="popup" hidden>
+    <button role="menuitem" id="edit">修改快捷方式</button>
+    <button role="menuitem" id="toggle-pin">固定</button>
+    <button role="menuitem" id="remove">移除</button>
+  </div>
+  <button id="customize" aria-label="编辑新标签页" title="编辑新标签页" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#pencil"/></svg></button>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header><h2 id="settings-title">自定义新标签页</h2><button class="close round" aria-label="关闭">×</button></header>
+    <section class="logos" aria-label="Google 标志">
+      <button id="festive"><img src="assets/holiday.gif" alt="">节日标志</button>
+      <button id="classic"><img src="assets/google.png" alt="">经典标志</button>
+    </section>
+    <label class="switch">显示快捷方式<input type="checkbox" id="visible"></label>
+    <button id="new-site" class="action"><svg><use href="#plus"/></svg>添加快捷方式</button>
+    <section class="blacklist" aria-labelledby="blacklist-title">
+      <header>
+        <h3 id="blacklist-title">黑名单</h3>
+        <button id="restore" hidden>全部恢复</button>
+      </header>
+      <p>黑名单中的域名不会出现在首页快捷方式中。</p>
+      <ul id="blocked" aria-live="polite"></ul>
+      <p id="empty-list">暂无已移除的域名</p>
+    </section>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="site-form">
+      <h2 id="editor-title">添加快捷方式</h2>
+      <label>名称<input type="text" id="name" autocomplete="off" autofocus></label>
+      <label>网址<input type="text" id="url" placeholder="https://example.com" required autocomplete="off" spellcheck="false"></label>
+      <label class="check"><input type="checkbox" id="pinned">固定</label>
+      <div id="error" role="alert"></div>
+      <footer><button type="button" class="close secondary">取消</button><button class="primary">完成</button></footer>
+    </form>
+  </dialog>
+  <dialog id="images" aria-labelledby="images-title">
+    <header><h2 id="images-title">使用 Google 智能镜头搜索</h2><button class="close round" aria-label="关闭">×</button></header>
+    <form id="image-upload" action="https://lens.google.com/v3/upload" method="post" enctype="multipart/form-data">
+      <label class="drop" id="drop">将图片拖到此处或点击选择文件<input id="file" type="file" name="encoded_image" accept="image/*" required></label>
+      <button class="primary">上传到 Google 搜索</button>
+    </form>
+    <form id="image-url" action="https://lens.google.com/uploadbyurl">
+      <input type="url" name="url" id="image-link" placeholder="粘贴图片网址" aria-label="图片网址" pattern="https?://.+" required>
+      <button class="secondary">搜索</button>
+    </form>
+  </dialog>
+  <dialog id="speaking" aria-labelledby="voice-title">
+    <header><h2 id="voice-title">请说话…</h2><button class="close round" aria-label="关闭">×</button></header>
+    <p id="transcript" aria-live="polite"></p>
+    <a href="https://www.google.com/" hidden id="voice-help">前往 Google 使用语音搜索</a>
+  </dialog>
+  <div id="toast" role="status" hidden><span></span><button hidden>撤销</button></div>
+</body>
+</html>
