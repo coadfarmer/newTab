@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>谷歌风格首页隐私政策</title>
+<style>
+:root{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#26334a;background:#fff;line-height:1.85}
+body{margin:0}
+main{max-width:46rem;margin:auto;padding:clamp(28px,6vw,74px) clamp(20px,5vw,50px) 72px;overflow-wrap:anywhere}
+main:before{content:"";display:block;width:3rem;height:5px;border-radius:4px;background:linear-gradient(110deg,#0783fe,#612aea)}
+h1,h2{line-height:1.45;color:#142345;font-weight:650}
+h1{margin:18px 0 6px;font-size:clamp(1.65rem,4vw,2.25rem)}
+h1+p{font-size:.9rem;color:#52627b;margin:0 0 28px}
+h1+p+p+p{background:#f0f5ff;padding:16px 20px;border-radius:12px}
+h2{margin:32px 0 12px;font-size:1.25rem;border-top:1px solid #dfe6f0;padding-top:24px}
+ul{padding-left:1.3em}
+li{margin:12px 0}
+li::marker{color:#3658b7}
+a{color:#1b51b6;text-underline-offset:3px}
+code{font-size:.9em;background:#eff2f6;padding:2px 4px;border-radius:4px}
+@media print{main{max-width:none;padding:0;font-size:10pt}h1,h2{break-after:avoid}li{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<h1>谷歌风格首页隐私政策</h1>
+<p>更新日期 2026 年 12 月 29 日　·　适用版本 1.1.2</p>
+<p>本政策说明「谷歌风格首页」的开发者如何通过这款 Chrome 扩展处理你的信息。扩展的用途是为你提供一个能整理常用网站、打开网址和发起搜索的新标签页。</p>
+<p><strong>浏览记录在本机用于生成快捷方式和历史建议。</strong> 扩展不向开发者上传你的浏览历史列表、快捷方式或黑名单。使用搜索、语音、图片或分享功能时，你选择的内容可能会离开设备，以下分别说明。</p>
+<h2>1. 打开新标签页时会读取什么</h2>
+<ul>
+<li><strong>浏览记录。</strong> 每次打开新标签页，扩展通过 Chrome 的浏览历史接口（<code>history</code>）查询当前浏览器配置可提供的历史记录，使用 HTTP 和 HTTPS 网页的网址、标题、访问次数和最近访问时间。扩展在本机合并同域名页面、计算排名并选出常用入口。网址可能含有路径和查询参数，页面标题也可能包含个人信息。</li>
+<li><strong>历史建议。</strong> 当你点击搜索框或输入文字时，扩展在本机查找匹配的历史记录，最多显示 7 条建议。生成这些建议时，扩展不会把输入内容发送给远程联想服务。</li>
+<li><strong>网站图标。</strong> 扩展通过 Chrome 的网站图标接口（<code>favicon</code>）按网址读取本地图标。缺少图标时使用名称首字符。扩展不会把网址列表提交给外部图标服务。</li>
+</ul>
+<p>新标签页上的网站名称、图标和历史建议可能被看到你屏幕的人看见。隐藏快捷方式只改变显示效果，扩展仍会读取历史记录。黑名单只排除快捷区中的域名，不会过滤搜索框中的历史建议，也不会阻止你访问网站。</p>
+<h2>2. 哪些信息会保存在设备上</h2>
+<p>扩展通过 Chrome 本地存储（<code>chrome.storage.local</code>）保存你添加、编辑或固定的网站名称、完整网址、域名及固定位置，也保存黑名单、标志样式和快捷方式显示设置。扩展不使用云同步存储，不要求你注册账号。</p>
+<p>用于排名的访问次数、访问时间和历史建议在新标签页中临时处理。扩展不会另存一份完整的浏览历史数据库。你固定某个历史网站时，该网站的名称和网址会作为快捷方式单独保存。即使之后清除了 Chrome 浏览记录，已经保存的快捷方式仍可能保留。</p>
+<h2>3. 哪些操作会向外部服务发送信息</h2>
+<ul>
+<li><strong>网页搜索和 AI 模式。</strong> 你提交关键词或点击「AI 模式」时，浏览器会打开 Google 搜索，并将搜索框中的查询内容发送给 Google。当前版本的新标签页搜索框使用 Google 搜索，不修改地址栏的默认搜索引擎设置。</li>
+<li><strong>打开网站。</strong> 点击快捷方式、历史建议、页面上的标志或提交可识别的网址时，浏览器会访问对应网站。目标网站会收到访问请求，包括相应网址中的路径和查询参数。点击节日标志会打开 Google 涂鸦页面。</li>
+<li><strong>图片搜索。</strong> 选择或拖入图片后，只有点击上传按钮，扩展才会将文件提交给 Google 智能镜头（Google Lens）。如果你改用图片网址搜索，提交时会把该网址发送给 Google。关闭图片搜索窗口会清空表单。请避免提交含有敏感信息的图片或私密链接。</li>
+<li><strong>语音搜索。</strong> 点击麦克风并允许访问后，扩展调用浏览器的语音识别功能。根据浏览器的实现和设置，音频可能由浏览器发送给其语音识别服务提供方（例如 Google）处理。得到最终识别结果后，扩展会自动发起搜索，或直接打开识别出的网址。扩展本身不保存录音或语音识别文本。</li>
+<li><strong>分享涂鸦。</strong> 点击分享按钮时，扩展将公开的涂鸦链接交给系统分享菜单。你选定的应用或接收方会收到该链接。如果浏览器不支持系统分享，扩展会将链接写入剪贴板，不读取剪贴板内容。</li>
+</ul>
+<p>访问外部服务时，服务提供方可能收到 IP 地址、浏览器信息，以及依据你的浏览器设置随请求发送的 Cookie 等信息。相关服务按各自的隐私政策处理数据。使用 Google 服务时，可查阅 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>。浏览器或相关服务也可能依据你的设置保存访问或搜索记录。</p>
+<h2>4. 信息使用限制</h2>
+<p>本扩展不包含广告、第三方分析脚本或用户追踪工具。开发者不出售或出租用户数据，不使用浏览记录投放广告、建立营销画像或评估信用，也不将这些记录交给数据经纪商。</p>
+<p>本扩展对通过 Google API 获取的信息的使用和传输将遵守 <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome 应用商店用户数据政策</a>，包括其中的<a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">有限使用要求</a>。</p>
+<h2>5. 如何管理、保留和删除数据</h2>
+<ul>
+<li><strong>管理快捷方式。</strong> 在图标右上角的三点菜单中，你可以修改名称和网址、取消固定或移除网站。移除会把域名加入黑名单。为了支持恢复，手动添加或修改过的名称和网址可能继续保存在本机。将快捷方式改为另一个域名时，原域名也会进入黑名单。</li>
+<li><strong>管理黑名单。</strong> 点击右下角的铅笔，可逐个或全部恢复网站。恢复后，网站可重新参与排序。手动重新添加同一域名也会解除屏蔽。</li>
+<li><strong>管理历史和权限。</strong> 在 Chrome 的历史记录页面可以删除浏览记录。重新打开新标签页后，自动排名会按当前可用记录计算。你可以在浏览器或系统设置中撤销麦克风权限，也可以停用扩展以停止后续使用。</li>
+<li><strong>删除扩展数据。</strong> 本地设置会保留到你修改、清除相关数据或卸载扩展为止。停用扩展会保留配置。要清除本扩展保存的全部本地数据，请在 Chrome 扩展程序管理页移除「谷歌风格首页」。卸载不会删除 Chrome 自身的浏览历史，也不会清除你已提交给第三方服务的数据。请通过相关服务管理这些记录。</li>
+</ul>
+<h2>6. 政策更新和联系方式</h2>
+<p>如处理信息的方式发生变化，开发者将更新本页及更新日期，并在需要时另行说明变更、征求同意。</p>
+<p>如有隐私问题或数据处理请求，请通过 Chrome 应用商店中「谷歌风格首页」详情页列出的开发者联系方式与我们联系。说明问题时请尽量只提供扩展版本和必要信息，避免发送完整浏览记录、密码或带有访问令牌的链接。</p>
+</main></body>
+</html>
